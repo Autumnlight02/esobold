@@ -55,7 +55,7 @@ jobs:
       - name: Dependencies
         id: depends
         run: |
-          pip install customtkinter pyinstaller tk jinja2
+          pip install customtkinter==5.2.2 pyinstaller tk jinja2
 
       - name: Build
         id: make_build

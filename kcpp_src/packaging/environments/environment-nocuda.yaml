@@ -11,12 +11,12 @@ dependencies:
   - ninja
   - make
   - packaging
-  - pyinstaller
+  - pyinstaller=6.10.0
   - libcblas
   - ocl-icd-system
   - libvulkan-loader
-  - tk=*=xft_*
+  - tk=8.6.13=xft_*
   - psutil
   - jinja2
   - pip:
-    - customtkinter
+    - customtkinter==5.2.2
