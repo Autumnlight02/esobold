@@ -1,7 +1,9 @@
 #!/bin/bash
+KCPP_PYI_DEBUGUI="--exclude-module launcher_debug"
+[ "${KCPP_UI_DEBUG:-0}" = 1 ] && KCPP_PYI_DEBUGUI="--hidden-import launcher_debug"
 chmod +x "./kcpp_src/packaging/create_ver_file.sh"
 . "./kcpp_src/packaging/create_ver_file.sh"
-pyinstaller --noconfirm --onefile --clean --console --collect-all customtkinter --collect-all jinja2 --collect-all psutil --icon "./niko.ico" \
+pyinstaller --noconfirm $KCPP_PYI_DEBUGUI --onefile --clean --console --collect-all customtkinter --collect-all jinja2 --collect-all psutil --icon "./niko.ico" \
 --add-data "./kcpp_adapters:./kcpp_adapters" \
 --add-data "./koboldcpp.py:." \
 --add-data "./kcpp_agent.py:." \

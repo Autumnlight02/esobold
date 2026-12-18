@@ -7,9 +7,14 @@ on:
         description: 'Optional commit hash to build from'
         required: false
         default: ''
+      ui_debug:
+        description: 'Include the launcher UI debug panel (--debugui)'
+        type: boolean
+        default: false
 
 env:
   BRANCH_NAME: ${{ github.head_ref || github.ref_name }}
+  KCPP_UI_DEBUG: ${{ inputs.ui_debug && '1' || '0' }}
   KCPP_CUDA: 12.1.0
   ARCHES_CU12: 1
   KCPP_PORTABLE: 1
