@@ -10256,7 +10256,7 @@ def save_config_dict(filename, savdict, template):
         filenamestr += ".kcpps"
     if not filenamestr.endswith(".kcppt") and template:
         filenamestr += ".kcppt"
-    do_not_save = {'agent_api_key', 'agent_base_url', 'allow_config_onready', 'analyze', 'config', 'exportconfig', 'exporttemplate', 'run_bundled_agent', 'testmemory', 'unpack', 'version'} | deprecated_keys
+    do_not_save = {'agent_api_key', 'agent_base_url', 'allow_config_onready', 'analyze', 'config', 'debugui', 'exportconfig', 'exporttemplate', 'run_bundled_agent', 'testmemory', 'unpack', 'version'} | deprecated_keys
     filtered = {k: v for k, v in savdict.items() if k not in do_not_save}
     if 'gendefaults' in filtered:
         gendefaults = parse_json_object(filtered['gendefaults'], 'gendefaults')
@@ -10342,7 +10342,7 @@ def show_gui():
     corrupt_scaler = get_problematic_scaler()
 
     # if args received, launch
-    if len(sys.argv) != 1 and not args.showgui:
+    if len(sys.argv) != 1 and not args.showgui and not args.debugui:
         import tkinter as tk
         root = tk.Tk() #we dont want the useless window to be visible, but we want it in taskbar
         root.attributes("-alpha", 0)
@@ -12619,6 +12619,14 @@ def show_gui():
         if isinstance(args, argparse.Namespace):
             mydict = vars(args)
             import_vars(mydict)
+
+    if args.debugui:
+        try:
+            import launcher_debug
+        except ImportError:
+            print("This build has no UI debug panel. Build it with KCPP_UI_DEBUG=1.")
+        else:
+            launcher_debug.attach(root, ctk, tabnames, tabbuttonaction, lambda: tabnames[curr_tab_idx], {"kcpp_version": KcppVersion, "scaling_fix_applied": corrupt_scaler})
 
     # runs main loop until closed or launch clicked
     try:
@@ -16313,6 +16321,7 @@ if __name__ == '__main__':
     compatgroup2 = advparser.add_mutually_exclusive_group()
     compatgroup2.add_argument("--showgui", help="Always show the GUI instead of launching the model right away when loading settings from a .kcpps file.", action='store_true')
     compatgroup2.add_argument("--skiplauncher", help="Doesn't display or use the GUI launcher. Overrides showgui.", action='store_true')
+    advparser.add_argument("--debugui", help="Opens the launcher with a UI debug panel for scaling and rendering tests. Only debug builds (KCPP_UI_DEBUG=1) contain the panel.", action='store_true')
 
     hordeparsergroup = parser.add_argument_group('Horde Worker Commands')
     hordeparsergroup.add_argument("--hordemodelname", metavar=('[name]'), help="Sets your AI Horde display model name.", default="")
